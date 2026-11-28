@@ -24,7 +24,9 @@ app.use(cors({
     if (!origin || allowed.includes(origin) || /^http:\/\/localhost:\d+$/.test(origin)) {
       callback(null, true);
     } else {
-      callback(new Error('Not allowed by CORS'));
+      // Unknown website: send no CORS headers, so the browser blocks the response.
+      // (Passing an Error here would turn every such request into a 500 server error.)
+      callback(null, false);
     }
   },
   credentials: true,
