@@ -117,7 +117,29 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
+/* Printing: dark text on white paper, and let the page grow instead of scrolling */
 @media print {
-  body { background: #fff !important; color: #000 !important; }
-  .aurora-bg, aside, header { display: none !important; }
+  @page { margin: 14mm; }
+  html { color-scheme: light; }
+  html, body { background: #fff !important; min-height: 0 !important; }
+  #root .aurora-bg, #root aside, #root header { display: none !important; }
+  #root *, #root *::before, #root *::after {
+    color: #1b1533 !important; text-shadow: none !important; box-shadow: none !important;
+    animation: none !important; transition: none !important; opacity: 1 !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+  #root .h-screen, #root main, #root .overflow-hidden, #root .overflow-x-auto, #root .overflow-y-auto {
+    height: auto !important; overflow: visible !important;
+  }
+  #root .h-screen, #root .h-screen > div:last-child { display: block !important; }
+  #root main { padding: 0 !important; }
+  #root .glass-card { background: #fff !important; border-color: #cfcbe0 !important; border-radius: 8px !important; }
+  #root .print-cards { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  #root .print-cards .glass-card { padding: 10px !important; }
+  #root .print-cards p:last-child { font-size: 16px !important; }
+  #root table { font-size: 11px !important; }
+  #root th, #root td { padding: 6px 8px !important; border-bottom: 1px solid #e4e1ef !important; }
+  #root tr, #root tfoot { break-inside: avoid; background: none !important; }
+  #root tfoot { display: table-row-group; background: none !important; }
+  #root .badge { background: none !important; box-shadow: none !important; padding: 0 !important; }
 }

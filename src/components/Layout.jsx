@@ -48,7 +48,7 @@ export default function Layout({ children }) {
     <div className="relative flex h-screen overflow-hidden">
       <AuroraBackground />
 
-      {open && <div className="fixed inset-0 z-30 bg-navy-950/70 backdrop-blur-sm lg:hidden" onClick={() => setOpen(false)} />}
+      {open && <div className="fixed inset-0 z-30 bg-navy-950/70 backdrop-blur-sm lg:hidden print:hidden" onClick={() => setOpen(false)} />}
 
       {/* Sidebar — a floating glass panel */}
       <aside className={`fixed inset-y-0 left-0 z-40 p-3 transition-all duration-300 lg:static lg:translate-x-0

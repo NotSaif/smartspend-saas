@@ -72,6 +72,16 @@ export default function Reports() {
 
   return (
     <div className="space-y-6">
+      {/* Heading for the printed report only (the on-screen header and filters are hidden when printing) */}
+      <div className="hidden print:block">
+        <h1 className="text-2xl font-bold">{currentUser?.companyName} — Financial Report</h1>
+        <p className="text-sm">
+          {periodLabel} · {filtered.length} transactions
+          {filterCat !== 'all' && ` · Category: ${categories.find(c => c.id === parseInt(filterCat))?.name ?? ''}`}
+          {filterMethod !== 'all' && ` · Method: ${filterMethod}`}
+        </p>
+      </div>
+
       <div className="print:hidden">
         <PageHeader kicker="Analytics" title="Reports & Analytics" subtitle={`${filtered.length} transactions · ${periodLabel}`}>
           <div className="flex gap-1 rounded-2xl border border-white/10 bg-navy-950/50 p-1">
@@ -106,7 +116,7 @@ export default function Reports() {
         </select>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="print-cards grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
           { label: 'Income', val: totalIncome, c: 'text-emerald-300', chip: 'bg-emerald-500/15 text-emerald-300', icon: TrendingUp },
           { label: 'Expenses', val: totalExpenses, c: 'text-coral-300', chip: 'bg-coral-500/15 text-coral-300', icon: TrendingDown },
