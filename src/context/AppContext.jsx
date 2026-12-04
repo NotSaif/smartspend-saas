@@ -17,6 +17,7 @@ const normalizeTx = (t) => ({
   receiptUrl: t.receipt_url ?? null,
   isAnomaly: Boolean(t.is_anomaly),
   categoryName: t.category_name, categoryColor: t.category_color, categoryIcon: t.category_icon,
+  createdBy: t.created_by_name ?? null,
 });
 const normalizeBudget = (b) => ({
   id: b.id, amount: parseFloat(b.amount), month: b.month, year: b.year,

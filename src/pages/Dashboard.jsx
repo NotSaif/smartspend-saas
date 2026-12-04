@@ -53,7 +53,7 @@ const centerText = {
 
 export default function Dashboard() {
   const { transactions, budgets, categories, anomalies, loading, getCategorySpending, getMonthlySummary } = useApp();
-  const { currentUser, canEdit } = useAuth();
+  const { currentUser, canAdd, canEdit } = useAuth();
 
   const now = new Date();
   const month = now.getMonth() + 1;
@@ -135,7 +135,7 @@ export default function Dashboard() {
     <div className="space-y-6">
       <PageHeader kicker={`${MONTH_NAMES[month - 1]} ${year} · ${currentUser?.companyName ?? ''}`} title="Financial Dashboard"
         subtitle="Your company's money at a glance — updated with every transaction.">
-        {canEdit && <Link to="/transactions" className="btn-primary text-sm">Add transaction <ArrowRight size={15} /></Link>}
+        {canAdd && <Link to="/transactions" className="btn-primary text-sm">Add transaction <ArrowRight size={15} /></Link>}
       </PageHeader>
 
       {transactions.length === 0 && (
@@ -144,10 +144,10 @@ export default function Dashboard() {
           <div className="flex-1">
             <h2 className="font-display text-lg font-bold text-white">Welcome to SmartSpend!</h2>
             <p className="mt-1 text-sm text-white/50">
-              Your company has no transactions yet. {canEdit ? 'Add your first income or expense to see your dashboard come to life.' : 'Your Business Owner or Administrator can add transactions.'}
+              Your company has no transactions yet. Add your first income or expense to see your dashboard come to life.
             </p>
           </div>
-          {canEdit && <Link to="/transactions" className="btn-primary">Add a transaction</Link>}
+          {canAdd && <Link to="/transactions" className="btn-primary">Add a transaction</Link>}
         </div>
       )}
 

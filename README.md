@@ -13,7 +13,7 @@ separate tenant: its data is isolated by a `company_id` taken from the signed-in
 | Feature | Details |
 |---------|---------|
 | Company registration | A new business registers its company and Business Owner account in one step (14 default categories are created). |
-| Role-based access | **Business Owner** — everything, including user management · **Administrator** — all financial data, no user management · **Employee** — read-only. Enforced by the API and the UI. |
+| Role-based access | **Business Owner** — everything, including user management · **Administrator** — all financial data, no user management · **Employee** — views the data and adds transactions (including receipt scanning), but cannot edit or delete them or manage budgets, categories, reports or users. Enforced by the API and the UI. |
 | Transactions | Income/expenses with BHD 3-decimal precision; search and filter by type, category, method, date range, amount and anomaly status. |
 | Receipt OCR | Upload a receipt photo; Tesseract.js reads the vendor, total (ignoring subtotal/VAT lines) and date. |
 | Anomaly detection | Z-score per expense category: flagged when `z = (x − μ) / σ > 2` (≥ 3 records), fallback `x > 1.5 × μ` (< 3 records). Stored in `transactions.is_anomaly`. |
@@ -67,9 +67,10 @@ A second demo company, **Bright Tech Solutions** (`owner@brighttech.bh` / `owner
 | POST | /api/auth/login | Public (10 attempts / 15 min) |
 | GET | /api/auth/me · PUT /api/auth/profile · POST /api/auth/change-password | Signed in |
 | GET | /api/transactions (filters: type, categoryId, paymentMethod, startDate, endDate, minAmount, maxAmount, anomaly, search) | Signed in |
-| POST · PUT · DELETE | /api/transactions[/:id] | Owner, Admin |
+| POST | /api/transactions | Owner, Admin, Employee |
+| PUT · DELETE | /api/transactions/:id | Owner, Admin |
 | GET | /api/anomalies | Signed in |
-| POST | /api/receipts/ocr | Owner, Admin |
+| POST | /api/receipts/ocr | Owner, Admin, Employee |
 | GET | /api/budgets · POST · PUT · DELETE /api/budgets[/:id] | Read: signed in · Write: Owner, Admin |
 | GET | /api/categories · POST · PUT · DELETE /api/categories[/:id] | Read: signed in · Write: Owner, Admin |
 | GET | /api/reports/summary · /monthly · /by-category | Owner, Admin |

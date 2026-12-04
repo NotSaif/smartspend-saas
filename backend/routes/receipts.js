@@ -5,7 +5,7 @@ const { createWorker } = require('tesseract.js');
 const { authenticate, authorize } = require('../middleware/auth');
 
 // Receipt scanning is part of adding a transaction, so it follows the same rule (Owner or Admin).
-router.use(authenticate, authorize('owner', 'admin'));
+router.use(authenticate, authorize('owner', 'admin', 'employee'));
 
 const upload = multer({
   storage: multer.memoryStorage(),

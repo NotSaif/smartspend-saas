@@ -16,7 +16,7 @@ const stats = [
 const features = [
   { icon: BarChart3,  title: 'Real-Time Dashboard', desc: 'Income, expenses, net balance and budget health at a glance, with interactive charts.', tint: 'from-brand-500/25 to-brand-500/0 text-brand-300' },
   { icon: TrendingUp, title: 'Budget Alerts',       desc: 'Set monthly limits per category and get alerted when spending reaches 90% of the limit.', tint: 'from-emerald-500/25 to-emerald-500/0 text-emerald-300' },
-  { icon: Shield,     title: 'Role-Based Access',   desc: 'Business Owner, Administrator and read-only Employee roles, enforced on every request.', tint: 'from-cyan-500/25 to-cyan-500/0 text-cyan-300' },
+  { icon: Shield,     title: 'Role-Based Access',   desc: 'Business Owner, Administrator and Employee roles: employees record expenses, only owners and admins change them.', tint: 'from-cyan-500/25 to-cyan-500/0 text-cyan-300' },
   { icon: Building2,  title: 'Private Company Data', desc: 'Every company is a separate tenant: its data is never visible to other businesses.', tint: 'from-coral-500/25 to-coral-500/0 text-coral-300' },
 ];
 

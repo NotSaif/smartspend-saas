@@ -50,7 +50,8 @@ export function AuthProvider({ children }) {
     currentUser, loading, login, register, logout, updateCurrentUser,
     isOwner: role === 'owner',
     isAdmin: role === 'admin',
-    canEdit: role === 'owner' || role === 'admin', // create / edit / delete financial data
+    canAdd: ['owner', 'admin', 'employee'].includes(role), // add transactions and scan receipts
+    canEdit: role === 'owner' || role === 'admin',         // edit / delete transactions, manage budgets and categories
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

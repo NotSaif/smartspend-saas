@@ -11,7 +11,7 @@ const EMPTY_FILTERS = { search: '', type: 'all', category: 'all', method: 'all',
 
 export default function Transactions() {
   const { transactions, categories, deleteTransaction, anomalyIds, loading } = useApp();
-  const { canEdit } = useAuth();
+  const { canAdd, canEdit } = useAuth();
 
   const [modal, setModal] = useState(false);
   const [editing, setEditing] = useState(null);
@@ -40,14 +40,14 @@ export default function Transactions() {
 
   return (
     <div className="space-y-6">
-      <PageHeader kicker="Ledger" subtitle={`${filtered.length} shown · ${transactions.length} total${!canEdit ? ' · read-only' : ''}`}
+      <PageHeader kicker="Ledger" subtitle={`${filtered.length} shown · ${transactions.length} total${canAdd && !canEdit ? ' · you can add, not edit or delete' : ''}`}
         title={<>Transactions
           {anomalyCount > 0 && (
             <span className="badge bg-amber-500/15 text-amber-300 ring-1 ring-inset ring-amber-400/30 !text-xs">
               <AlertTriangle size={11} /> {anomalyCount} anomal{anomalyCount === 1 ? 'y' : 'ies'}
             </span>
           )}</>}>
-        {canEdit && (
+        {canAdd && (
           <button onClick={() => { setEditing(null); setModal(true); }} className="btn-primary">
             <Plus size={16} /> Add Transaction
           </button>
@@ -145,7 +145,10 @@ export default function Transactions() {
                         <span className="num">{t.date}</span>
                       </div>
                     </td>
-                    <td className="max-w-[260px] truncate px-5 py-3.5 font-medium text-white/90" title={t.description}>{t.description}</td>
+                    <td className="max-w-[260px] px-5 py-3.5" title={t.description}>
+                      <p className="truncate font-medium text-white/90">{t.description}</p>
+                      {t.createdBy && <p className="truncate text-xs text-white/35">Added by {t.createdBy}</p>}
+                    </td>
                     <td className="px-5 py-3.5">
                       <span className="chip whitespace-nowrap border-transparent" style={{ background: (t.categoryColor || '#888') + '1f', color: t.categoryColor || '#aaa' }}>
                         {t.categoryIcon} {t.categoryName || 'Uncategorised'}

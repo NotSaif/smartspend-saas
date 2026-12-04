@@ -11,9 +11,11 @@ const TYPES = ['income', 'expense'];
 const METHODS = ['cash', 'card', 'transfer'];
 
 const SELECT = `
-  SELECT t.*, c.name AS category_name, c.color AS category_color, c.icon AS category_icon
+  SELECT t.*, c.name AS category_name, c.color AS category_color, c.icon AS category_icon,
+         u.name AS created_by_name
   FROM transactions t
-  LEFT JOIN categories c ON c.id = t.category_id`;
+  LEFT JOIN categories c ON c.id = t.category_id
+  LEFT JOIN users u ON u.id = t.user_id`;
 
 // GET /api/transactions — list with optional filters
 router.get('/', async (req, res) => {
@@ -76,8 +78,8 @@ async function savedRow(id, companyId) {
   return rows[0];
 }
 
-// POST /api/transactions — Owner or Admin
-router.post('/', authorize('owner', 'admin'), async (req, res) => {
+// POST /api/transactions — any role (employees record the expenses they make); edit and delete stay with Owner and Admin
+router.post('/', authorize('owner', 'admin', 'employee'), async (req, res) => {
   try {
     const error = await validate(req.body, req.user.companyId);
     if (error) return badRequest(res, error);
